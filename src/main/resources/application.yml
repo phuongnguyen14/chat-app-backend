@@ -8,9 +8,9 @@ spring:
     name: chat-service
 
   datasource:
-    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/chatdb}
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://ballast.proxy.rlwy.net:45027/railway?sslmode=require}
     username: ${SPRING_DATASOURCE_USERNAME:postgres}
-    password: ${SPRING_DATASOURCE_PASSWORD:postgres}
+    password: ${SPRING_DATASOURCE_PASSWORD:JZRaiiYKSXLfcLdelydzKJMGRDknAjZt}
     driver-class-name: org.postgresql.Driver
     hikari:
       connection-init-sql: "SET TIME ZONE 'UTC'"
