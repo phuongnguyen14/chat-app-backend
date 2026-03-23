@@ -35,7 +35,7 @@ public class ReadStatusService {
 
     /** Đếm số tin chưa đọc trong conversation cho user */
     public long getUnreadCount(UUID conversationId, UUID userId) {
-        return messageRepository.countUnreadMessages(conversationId, userId);
+        return messageRepository.countUnreadMessages(conversationId, userId, Message.MessageStatus.READ);
     }
 
     /**
@@ -48,7 +48,8 @@ public class ReadStatusService {
      */
     @Transactional
     public int markAsRead(UUID conversationId, UUID userId) {
-        List<Message> unread = messageRepository.findUnreadMessages(conversationId, userId);
+        List<Message> unread = messageRepository.findUnreadMessages(
+                conversationId, userId, Message.MessageStatus.READ);
 
         for (Message msg : unread) {
             receiptRepository.findByMessageIdAndUserId(msg.getId(), userId)
