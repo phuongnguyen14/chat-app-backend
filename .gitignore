@@ -1,0 +1,13 @@
+target/
+*.class
+*.jar
+*.war
+
+.idea/
+*.iml
+.vscode/
+
+# Secret files – KHÔNG commit lên git
+.env
+*.env
+*.log

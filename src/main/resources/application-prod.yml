@@ -1,0 +1,17 @@
+# Profile: production (SPRING_PROFILES_ACTIVE=prod)
+# Override các setting không phù hợp cho production
+
+spring:
+  jpa:
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: false
+
+logging:
+  level:
+    root: WARN
+    com.heroku.chat: INFO
+    org.springframework.web.socket: WARN
+    org.hibernate: WARN
+    com.zaxxer.hikari: WARN
